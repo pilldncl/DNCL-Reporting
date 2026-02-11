@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Env (keep .env.example)
+.env
+.env.local
+.env.*.local
+
+# Build / cache
+.next/
+out/
+.turbo/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+*.swp
+*.swo
+
+# Other project (nested repo)
+antigravity-awesome-skills/

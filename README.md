@@ -1,3 +1,29 @@
+# DNCL Reporting – Work Logging System
+
+This repo contains a **task-driven work logging and productivity reporting** system with three parts:
+
+- **Backend (Supabase)**  
+  Postgres schema, RLS, and Edge Functions. Use the **Supabase MCP tool — Reporting** to apply migrations and deploy functions.  
+  - `supabase/migrations/` – schema and seed  
+  - `supabase/functions/create_work_entry` – create work entry (and optional task)  
+  - `supabase/functions/generate_report` – report aggregation  
+
+- **Web app (Next.js)**  
+  Central hub: login, tasks, work entries, reports, CSV export, settings (projects/tags, extension token instructions).  
+  - Run: `cd apps/web && npm i && npm run dev`  
+  - Env: copy `apps/web/.env.example` to `apps/web/.env.local` and set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`.  
+  - **Phase 1 admin:** One Supabase Auth user — **email** `admin@dncltechzone.com` (or your chosen address) and **password** `Ustvmos817`. Create this user in Supabase Auth (Dashboard → Authentication → Users → Add user), then run migration `002_seed_admin.sql` to add them to the default workspace. Set `EXTENSION_ADMIN_UID` in Edge Function secrets to that user’s UUID for extension-created entries. **Security:** internal only; replace with proper auth for production.
+  - **Phase 2 (Work Logging):** Tasks are templates (name, description, optional due date, optional task time; no status). **Stations** are business-defined (e.g. Station 1, 2, …); **Assignment** sets who is at which station per day. **Task groups** bind tasks together; **Daily counts** are per task per station per day (person comes from that day’s assignment). Grouped input: enter counts (or work entries) by group in one view. Ready for future per-task monitoring and camera/time features.
+  - **Phase 3 (later):** Production auth, multi-user, invites, proper security.
+
+- **Browser extension**  
+  Quick-add work entries from any tab.  
+  - Load unpacked: open `chrome://extensions`, “Load unpacked”, select `apps/extension`.  
+  - Settings: open the extension Options page and set the Supabase Edge Functions URL (e.g. `https://YOUR_PROJECT.supabase.co/functions/v1`) and API key (same as `EXTENSION_API_KEY` in Supabase Edge Function secrets). Token is stored in `chrome.storage.local` only.  
+  - If submit fails, entries are queued and retried when back online.
+
+---
+
 # Awesome Antigravity
 
 > 🚀 **The ultimate collection of Agent Personas, Mission Templates, and Troubleshooting guides for Google's new ​**[**Antigravity IDE**](https://www.google.com/search?q=https://antigravity.google "null")**.**

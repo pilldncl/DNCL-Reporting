@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <h1 class="title">Quick log</h1>
+    <form id="form">
+      <div class="field">
+        <label for="note">What did you do?</label>
+        <textarea id="note" rows="2" placeholder="Short note…" required></textarea>
+      </div>
+      <div class="field">
+        <label for="task_title">New task title (optional)</label>
+        <input type="text" id="task_title" placeholder="Or leave blank" />
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="entry_type">Type</label>
+          <select id="entry_type">
+            <option value="coding">Coding</option>
+            <option value="meeting">Meeting</option>
+            <option value="review">Review</option>
+            <option value="admin">Admin</option>
+            <option value="support">Support</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label><input type="checkbox" id="capture_url" /> Add page URL</label>
+        </div>
+      </div>
+      <div id="message" class="message hidden"></div>
+      <button type="submit" id="submit" class="btn">Submit</button>
+    </form>
+    <p class="footer"><a href="../options/options.html" target="_blank">Settings</a></p>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

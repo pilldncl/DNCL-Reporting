@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 16px; max-width: 480px; }
+    h1 { font-size: 18px; margin-bottom: 12px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; margin-bottom: 4px; font-weight: 500; }
+    .field input { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+    .hint { font-size: 12px; color: #666; margin-top: 4px; }
+    button { padding: 8px 16px; background: #2563eb; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+    button:hover { background: #1d4ed8; }
+    .saved { margin-top: 8px; color: #059669; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <h1>Work Logging Extension – Settings</h1>
+  <form id="form">
+    <div class="field">
+      <label for="edgeUrl">Supabase Edge Functions URL</label>
+      <input type="url" id="edgeUrl" placeholder="https://your-project.supabase.co/functions/v1" required />
+      <p class="hint">Your Supabase project URL + /functions/v1 (no trailing slash)</p>
+    </div>
+    <div class="field">
+      <label for="apiKey">API key</label>
+      <input type="password" id="apiKey" placeholder="Paste token from web app Settings" required />
+      <p class="hint">Same value as EXTENSION_API_KEY in Supabase Edge Function secrets. Stored locally only.</p>
+    </div>
+    <button type="submit">Save</button>
+  </form>
+  <p id="saved" class="saved" style="display:none;">Saved. Token is stored in this browser only.</p>
+  <script src="options.js"></script>
+</body>
+</html>

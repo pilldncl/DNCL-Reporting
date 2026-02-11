@@ -1,0 +1,92 @@
+body {
+  width: 320px;
+  min-height: 200px;
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+}
+.container {
+  padding: 12px;
+}
+.title {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.field {
+  margin-bottom: 10px;
+}
+.field label {
+  display: block;
+  margin-bottom: 4px;
+  color: #555;
+}
+.field input[type="text"],
+.field textarea,
+.field select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+.field textarea {
+  resize: vertical;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.row .field {
+  flex: 1;
+  min-width: 100px;
+}
+.message {
+  margin: 8px 0;
+  padding: 6px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+.message.hidden {
+  display: none;
+}
+.message.error {
+  background: #fee;
+  color: #c00;
+}
+.message.success {
+  background: #efe;
+  color: #060;
+}
+.message.info {
+  background: #eef;
+  color: #006;
+}
+.btn {
+  width: 100%;
+  padding: 8px 12px;
+  margin-top: 4px;
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.btn:hover {
+  background: #1d4ed8;
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.footer {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: #666;
+}
+.footer a {
+  color: #2563eb;
+}

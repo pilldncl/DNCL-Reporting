@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Work Logging Quick Add",
+  "version": "1.0.0",
+  "description": "Quick-add work entries to the Reporting hub",
+  "permissions": ["storage", "activeTab"],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Log work"
+  },
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "options_page": "options/options.html"
+}
