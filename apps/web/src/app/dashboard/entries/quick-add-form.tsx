@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useForm, type Resolver } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useState } from "react";
@@ -12,7 +12,10 @@ const schema = z.object({
   note: z.string().min(1, "Note required"),
   task_id: z.string().optional(),
   entry_type: z.enum(["meeting", "coding", "review", "admin", "support", "other"]),
-  duration_minutes: z.coerce.number().min(0).optional(),
+  duration_minutes: z.preprocess(
+    (v) => (v === "" || v == null ? undefined : Number(v)),
+    z.number().min(0).optional()
+  ),
 });
 
 type FormData = z.infer<typeof schema>;
@@ -46,7 +49,7 @@ export function QuickAddForm({ workspaceId, tasks, groupsWithTasks, people, stat
     reset,
     formState: { errors, isSubmitting },
   } = useForm<FormData>({
-    resolver: zodResolver(schema),
+    resolver: zodResolver(schema) as Resolver<FormData>,
     defaultValues: { entry_type: "coding" },
   });
 
@@ -412,8 +415,9 @@ function SlipByPersonForm({
                   const note = row?.note ?? "";
                   const type = row?.type ?? "coding";
                   const qty = row?.qty ?? "";
+                  const defaults = { note: "", type: "coding" as EntryType, qty: "" };
                   const update = (patch: Partial<{ note: string; type: EntryType; qty: string }>) =>
-                    setRows((prev) => ({ ...prev, [t.id]: { note: "", type: "coding", qty: "", ...prev[t.id], ...patch } }));
+                    setRows((prev) => ({ ...prev, [t.id]: { ...defaults, ...prev[t.id], ...patch } }));
                   return (
                     <tr key={t.id} className="border-b last:border-0">
                       <td className="px-2 py-2 font-medium">{t.title}</td>
@@ -545,10 +549,11 @@ function QuickAddByGroup({
               const note = row?.note ?? "";
               const type = row?.type ?? "coding";
               const duration = row?.duration ?? "";
+              const rowDefaults = { note: "", type: "coding" as EntryType, duration: "" };
               const updateRow = (patch: Partial<{ note: string; type: EntryType; duration: string }>) =>
                 setRows((prev) => ({
                   ...prev,
-                  [t.id]: { note: "", type: "coding", duration: "", ...prev[t.id], ...patch },
+                  [t.id]: { ...rowDefaults, ...prev[t.id], ...patch },
                 }));
               return (
                 <tr key={t.id} className="border-b last:border-0">
